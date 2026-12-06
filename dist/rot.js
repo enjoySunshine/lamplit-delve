@@ -3144,13 +3144,13 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
     PreciseShadowcasting: PreciseShadowcasting,
     RecursiveShadowcasting: RecursiveShadowcasting
   };
-  var Map = /*#__PURE__*/function () {
+  var Map$1 = /*#__PURE__*/function () {
     /**
      * @class Base map generator
      * @param {int} [width=ROT.DEFAULT_WIDTH]
      * @param {int} [height=ROT.DEFAULT_HEIGHT]
      */
-    function Map(width, height) {
+    function Map$1(width, height) {
       if (width === void 0) {
         width = DEFAULT_WIDTH;
       }
@@ -3160,7 +3160,7 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       this._width = width;
       this._height = height;
     }
-    var _proto21 = Map.prototype;
+    var _proto21 = Map$1.prototype;
     _proto21._fillMap = function _fillMap(value) {
       var map = [];
       for (var i = 0; i < this._width; i++) {
@@ -3171,16 +3171,16 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       }
       return map;
     };
-    return Map;
+    return Map$1;
   }();
   /**
    * @class Simple empty rectangular room
    * @augments ROT.Map
    */
-  var Arena = /*#__PURE__*/function (_Map) {
-    _inheritsLoose(Arena, _Map);
+  var Arena = /*#__PURE__*/function (_Map$) {
+    _inheritsLoose(Arena, _Map$);
     function Arena() {
-      return _Map.apply(this, arguments) || this;
+      return _Map$.apply(this, arguments) || this;
     }
     var _proto22 = Arena.prototype;
     _proto22.create = function create(callback) {
@@ -3195,16 +3195,16 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       return this;
     };
     return Arena;
-  }(Map);
+  }(Map$1);
   /**
    * @class Dungeon map: has rooms and corridors
    * @augments ROT.Map
    */
-  var Dungeon = /*#__PURE__*/function (_Map2) {
-    _inheritsLoose(Dungeon, _Map2);
+  var Dungeon = /*#__PURE__*/function (_Map$2) {
+    _inheritsLoose(Dungeon, _Map$2);
     function Dungeon(width, height) {
       var _this10;
-      _this10 = _Map2.call(this, width, height) || this;
+      _this10 = _Map$2.call(this, width, height) || this;
       _this10._rooms = [];
       _this10._corridors = [];
       return _this10;
@@ -3225,7 +3225,7 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       return this._corridors;
     };
     return Dungeon;
-  }(Map);
+  }(Map$1);
   /**
    * @class Dungeon feature; has own .create() method
    */
@@ -3654,8 +3654,8 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       return null;
     }
     /**
-     * Generates connectors beween rooms
-     * @returns {bool} success Was this attempt successfull?
+     * Generates connectors between rooms
+     * @returns {bool} success Was this attempt successful?
      */;
     _proto26._generateCorridors = function _generateCorridors() {
       var cnt = 0;
@@ -3920,14 +3920,14 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
    * @param {int[]} [options.survive] List of neighbor counts for an existing  cell to survive
    * @param {int} [options.topology] Topology 4 or 6 or 8
    */
-  var Cellular = /*#__PURE__*/function (_Map3) {
-    _inheritsLoose(Cellular, _Map3);
+  var Cellular = /*#__PURE__*/function (_Map$3) {
+    _inheritsLoose(Cellular, _Map$3);
     function Cellular(width, height, options) {
       var _this14;
       if (options === void 0) {
         options = {};
       }
-      _this14 = _Map3.call(this, width, height) || this;
+      _this14 = _Map$3.call(this, width, height) || this;
       _this14._options = {
         born: [5, 6, 7, 8],
         survive: [4, 5, 6, 7, 8],
@@ -4221,7 +4221,7 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       return p[0] + "." + p[1];
     };
     return Cellular;
-  }(Map);
+  }(Map$1);
   var FEATURES = {
     "room": Room,
     "corridor": Corridor
@@ -4296,7 +4296,7 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
           featureAttempts++;
           if (this._tryFeature(x, y, dir[0], dir[1])) {
             /* feature added */
-            //if (this._rooms.length + this._corridors.length == 2) { this._rooms[0].addDoor(x, y); } /* first room oficially has doors */
+            //if (this._rooms.length + this._corridors.length == 2) { this._rooms[0].addDoor(x, y); } /* first room officially has doors */
             this._removeSurroundingWalls(x, y);
             this._removeSurroundingWalls(x - dir[0], y - dir[1]);
             break;
@@ -4475,10 +4475,10 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
    * Maze generator - Eller's algorithm
    * See http://homepages.cwi.nl/~tromp/maze.html for explanation
    */
-  var EllerMaze = /*#__PURE__*/function (_Map4) {
-    _inheritsLoose(EllerMaze, _Map4);
+  var EllerMaze = /*#__PURE__*/function (_Map$4) {
+    _inheritsLoose(EllerMaze, _Map$4);
     function EllerMaze() {
-      return _Map4.apply(this, arguments) || this;
+      return _Map$4.apply(this, arguments) || this;
     }
     var _proto29 = EllerMaze.prototype;
     _proto29.create = function create(callback) {
@@ -4537,16 +4537,16 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       return this;
     };
     return EllerMaze;
-  }(Map);
+  }(Map$1);
   /**
    * @class Recursively divided maze, http://en.wikipedia.org/wiki/Maze_generation_algorithm#Recursive_division_method
    * @augments ROT.Map
    */
-  var DividedMaze = /*#__PURE__*/function (_Map5) {
-    _inheritsLoose(DividedMaze, _Map5);
+  var DividedMaze = /*#__PURE__*/function (_Map$5) {
+    _inheritsLoose(DividedMaze, _Map$5);
     function DividedMaze() {
       var _this16;
-      _this16 = _Map5.apply(this, arguments) || this;
+      _this16 = _Map$5.apply(this, arguments) || this;
       _this16._stack = [];
       _this16._map = [];
       return _this16;
@@ -4642,19 +4642,19 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       this._stack.push([x + 1, y + 1, room[2], room[3]]); /* right bottom */
     };
     return DividedMaze;
-  }(Map);
+  }(Map$1);
   /**
    * Icey's Maze generator
    * See http://roguebasin.com/index.php/Simple_maze for explanation
    */
-  var IceyMaze = /*#__PURE__*/function (_Map6) {
-    _inheritsLoose(IceyMaze, _Map6);
+  var IceyMaze = /*#__PURE__*/function (_Map$6) {
+    _inheritsLoose(IceyMaze, _Map$6);
     function IceyMaze(width, height, regularity) {
       var _this17;
       if (regularity === void 0) {
         regularity = 0;
       }
-      _this17 = _Map6.call(this, width, height) || this;
+      _this17 = _Map$6.call(this, width, height) || this;
       _this17._regularity = regularity;
       _this17._map = [];
       return _this17;
@@ -4749,16 +4749,16 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       return map[x][y];
     };
     return IceyMaze;
-  }(Map);
+  }(Map$1);
   /**
-   * Dungeon generator which uses the "orginal" Rogue dungeon generation algorithm. See https://github.com/Davidslv/rogue-like/blob/master/docs/references/Mark_Damon_Hughes/07_Roguelike_Dungeon_Generation.md
+   * Dungeon generator which uses the "original" Rogue dungeon generation algorithm. See https://github.com/Davidslv/rogue-like/blob/master/docs/references/Mark_Damon_Hughes/07_Roguelike_Dungeon_Generation.md
    * @author hyakugei
    */
-  var Rogue = /*#__PURE__*/function (_Map7) {
-    _inheritsLoose(Rogue, _Map7);
+  var Rogue = /*#__PURE__*/function (_Map$7) {
+    _inheritsLoose(Rogue, _Map$7);
     function Rogue(width, height, options) {
       var _this18;
-      _this18 = _Map7.call(this, width, height) || this;
+      _this18 = _Map$7.call(this, width, height) || this;
       _this18.map = [];
       _this18.rooms = [];
       _this18.connectedCells = [];
@@ -5101,7 +5101,7 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       }
     };
     return Rogue;
-  }(Map);
+  }(Map$1);
   var index$2 = {
     Arena: Arena,
     Uniform: Uniform,
@@ -5477,8 +5477,25 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
     };
     return Engine;
   }();
+  /** Parse a "x,y" key produced by the public API / generic path. */
+  function parseKey(key) {
+    var comma = key.indexOf(",");
+    return [parseInt(key.slice(0, comma), 10), parseInt(key.slice(comma + 1), 10)];
+  }
+  function sameColor(a, b) {
+    return !!a && !!b && a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+  }
   /**
    * Lighting computation, based on a traditional FOV for multiple light sources and multiple passes.
+   *
+   * The numerical result is identical to a from-scratch recomputation on every
+   * `compute()`: every added term is the same independently rounded integer
+   * (`Math.round(color[channel] * formFactor)`), and integer addition is
+   * associative, so emission order cannot change the result. For the common
+   * two-pass setup (direct light + one reflection bounce) the direct and
+   * reflected layers are kept persistently and updated by exact deltas when
+   * lights are moved/added/removed; topology, FOV algorithm or option changes
+   * force a faithful full rebuild.
    */
   var Lighting = /*#__PURE__*/function () {
     function Lighting(reflectivityCallback, options) {
@@ -5494,7 +5511,12 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       }, options);
       this._lights = {};
       this._reflectivityCache = {};
-      this._fovCache = {};
+      this._fovCache = new Map();
+      this._coordIds = new Map();
+      this._coordX = [];
+      this._coordY = [];
+      this._fullRebuild = true;
+      this._inc = null;
       this.setOptions(options);
     }
     /**
@@ -5503,6 +5525,10 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
     var _proto38 = Lighting.prototype;
     _proto38.setOptions = function setOptions(options) {
       Object.assign(this._options, options);
+      /* Any parameter change can alter emitter selection / form factors;
+       * drop the incremental layers and rebuild on the next compute. */
+      this._fullRebuild = true;
+      this._inc = null;
       if (options && options.range) {
         this.reset();
       }
@@ -5513,7 +5539,9 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
      */;
     _proto38.setFOV = function setFOV(fov) {
       this._fov = fov;
-      this._fovCache = {};
+      this._fovCache.clear();
+      this._fullRebuild = true;
+      this._inc = null;
       return this;
     }
     /**
@@ -5539,75 +5567,131 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
      */;
     _proto38.reset = function reset() {
       this._reflectivityCache = {};
-      this._fovCache = {};
+      this._fovCache.clear();
+      /* Terrain changed: never reuse layers derived from the old passability. */
+      this._fullRebuild = true;
+      this._inc = null;
       return this;
     }
     /**
      * Compute the lighting
      */;
     _proto38.compute = function compute(lightingCallback) {
+      if (!this._fullRebuild && this._inc) {
+        if (this._options.passes === 2) {
+          this._computeTwoPassIncremental(lightingCallback);
+          return this;
+        }
+        if (this._options.passes === 1) {
+          this._computeDirectOnlyIncremental(lightingCallback);
+          return this;
+        }
+      }
+      this._computeFull(lightingCallback);
+      return this;
+    }
+    /* ------------------------------------------------------------------ */
+    /* Coordinate interning                                                */
+    /* ------------------------------------------------------------------ */;
+    _proto38._idOf = function _idOf(x, y) {
+      var key = x + "," + y;
+      var id = this._coordIds.get(key);
+      if (id === undefined) {
+        id = this._coordX.length;
+        this._coordIds.set(key, id);
+        this._coordX.push(x);
+        this._coordY.push(y);
+      }
+      return id;
+    };
+    _proto38._idOfKey = function _idOfKey(key) {
+      var _parseKey = parseKey(key),
+        x = _parseKey[0],
+        y = _parseKey[1];
+      return this._idOf(x, y);
+    }
+    /* ------------------------------------------------------------------ */
+    /* Full (from-scratch) computation, faithful to the original algorithm */
+    /* ------------------------------------------------------------------ */;
+    _proto38._computeFull = function _computeFull(lightingCallback) {
+      if (this._options.passes === 2) {
+        var state = this._buildTwoPassState();
+        this._inc = state;
+        this._fullRebuild = false;
+        this._emitResult(lightingCallback, state);
+        return;
+      }
+      if (this._options.passes === 1) {
+        var _state = this._buildDirectState();
+        this._inc = _state;
+        this._fullRebuild = false;
+        this._emitResult(lightingCallback, _state);
+        return;
+      }
+      this._computeMultiPass(lightingCallback);
+      this._inc = null;
+      this._fullRebuild = false;
+    }
+    /**
+     * Generic pass loop for passes > 2; mirrors the original implementation
+     * exactly (fresh litCells/doneCells per compute, same emitter rules).
+     */;
+    _proto38._computeMultiPass = function _computeMultiPass(lightingCallback) {
       var doneCells = {};
       var emittingCells = {};
-      var litCells = {};
+      var litCells = new Map();
       for (var key in this._lights) {
         /* prepare emitters for first pass */
         var light = this._lights[key];
-        emittingCells[key] = [0, 0, 0];
-        add_(emittingCells[key], light);
+        var emitter = [0, 0, 0];
+        add_(emitter, light);
+        emittingCells[key] = emitter;
       }
       for (var i = 0; i < this._options.passes; i++) {
         /* main loop */
-        this._emitLight(emittingCells, litCells, doneCells);
+        this._emitAll(emittingCells, litCells, doneCells);
         if (i + 1 == this._options.passes) {
           continue;
         } /* not for the last pass */
         emittingCells = this._computeEmitters(litCells, doneCells);
       }
-      for (var litKey in litCells) {
+      for (var _iterator2 = _createForOfIteratorHelperLoose(litCells.keys()), _step2; !(_step2 = _iterator2()).done;) {
+        var litKey = _step2.value;
         /* let the user know what and how is lit */
-        var parts = litKey.split(",");
-        var x = parseInt(parts[0]);
-        var y = parseInt(parts[1]);
-        lightingCallback(x, y, litCells[litKey]);
+        var _parseKey2 = parseKey(litKey),
+          x = _parseKey2[0],
+          y = _parseKey2[1];
+        var _color = litCells.get(litKey);
+        lightingCallback(x, y, [_color[0], _color[1], _color[2]]);
       }
-      return this;
     }
     /**
      * Compute one iteration from all emitting cells
-     * @param emittingCells These emit light
-     * @param litCells Add projected light to these
-     * @param doneCells These already emitted, forbid them from further calculations
      */;
-    _proto38._emitLight = function _emitLight(emittingCells, litCells, doneCells) {
+    _proto38._emitAll = function _emitAll(emittingCells, litCells, doneCells) {
       for (var key in emittingCells) {
-        var parts = key.split(",");
-        var x = parseInt(parts[0]);
-        var y = parseInt(parts[1]);
+        var _parseKey3 = parseKey(key),
+          x = _parseKey3[0],
+          y = _parseKey3[1];
         this._emitLightFromCell(x, y, emittingCells[key], litCells);
         doneCells[key] = 1;
       }
-      return this;
     }
     /**
-     * Prepare a list of emitters for next pass
+     * Prepare a list of emitters for next pass (same rules as the original).
      */;
     _proto38._computeEmitters = function _computeEmitters(litCells, doneCells) {
       var result = {};
-      for (var key in litCells) {
+      for (var _iterator3 = _createForOfIteratorHelperLoose(litCells.keys()), _step3; !(_step3 = _iterator3()).done;) {
+        var key = _step3.value;
         if (key in doneCells) {
           continue;
         } /* already emitted */
-        var _color = litCells[key];
-        var reflectivity = void 0;
-        if (key in this._reflectivityCache) {
-          reflectivity = this._reflectivityCache[key];
-        } else {
-          var parts = key.split(",");
-          var x = parseInt(parts[0]);
-          var y = parseInt(parts[1]);
-          reflectivity = this._reflectivityCallback(x, y);
-          this._reflectivityCache[key] = reflectivity;
-        }
+        var _color2 = litCells.get(key);
+        var _parseKey4 = parseKey(key),
+          x = _parseKey4[0],
+          y = _parseKey4[1];
+        var reflectivity = this._getReflectivity(key, x, y);
         if (reflectivity == 0) {
           continue;
         } /* will not reflect at all */
@@ -5615,7 +5699,7 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
         var emission = [0, 0, 0];
         var intensity = 0;
         for (var i = 0; i < 3; i++) {
-          var part = Math.round(_color[i] * reflectivity);
+          var part = Math.round(_color2[i] * reflectivity);
           emission[i] = part;
           intensity += part;
         }
@@ -5626,52 +5710,358 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Objec
       return result;
     }
     /**
-     * Compute one iteration from one cell
+     * Compute one iteration from one cell into a string-keyed color grid
+     * (used by the generic multi-pass path).
      */;
     _proto38._emitLightFromCell = function _emitLightFromCell(x, y, color, litCells) {
-      var key = x + "," + y;
-      var fov;
-      if (key in this._fovCache) {
-        fov = this._fovCache[key];
-      } else {
-        fov = this._updateFOV(x, y);
+      var fov = this._getFov(x, y);
+      this._accumulateString(fov, color, litCells);
+    }
+    /* ------------------------------------------------------------------ */
+    /* Two-pass layered build + exact incremental updates (id grids)       */
+    /* ------------------------------------------------------------------ */
+    /** Build the persistent D/E/R/cover state for the current light set. */;
+    _proto38._buildTwoPassState = function _buildTwoPassState() {
+      var state = {
+        D: [],
+        R: [],
+        E: new Map(),
+        cover: [],
+        committedLights: new Map()
+      };
+      var directIds = new Set();
+      for (var _i13 = 0, _Object$keys = Object.keys(this._lights); _i13 < _Object$keys.length; _i13++) {
+        var key = _Object$keys[_i13];
+        var _color3 = this._lights[key];
+        state.committedLights.set(key, _color3);
+        var id = this._idOfKey(key);
+        directIds.add(id);
+        var _parseKey5 = parseKey(key),
+          x = _parseKey5[0],
+          y = _parseKey5[1];
+        var fov = this._getFov(x, y);
+        this._accumulateId(fov, _color3, state.D, 1);
+        this._bumpCover(state.cover, fov, 1);
       }
-      for (var fovKey in fov) {
-        var formFactor = fov[fovKey];
-        var result = void 0;
-        if (fovKey in litCells) {
-          /* already lit */
-          result = litCells[fovKey];
-        } else {
-          /* newly lit */
-          result = [0, 0, 0];
-          litCells[fovKey] = result;
+      state.E = this._computePass2Emitters(state.D, directIds);
+      for (var _iterator4 = _createForOfIteratorHelperLoose(state.E), _step4; !(_step4 = _iterator4()).done;) {
+        var _step4$value = _step4.value,
+          _id4 = _step4$value[0],
+          emission = _step4$value[1];
+        var _fov = this._getFov(this._coordX[_id4], this._coordY[_id4]);
+        this._accumulateId(_fov, emission, state.R, 1);
+        this._bumpCover(state.cover, _fov, 1);
+      }
+      return state;
+    }
+    /** Build the persistent state for passes === 1 (direct layer only). */;
+    _proto38._buildDirectState = function _buildDirectState() {
+      var state = {
+        D: [],
+        R: [],
+        E: new Map(),
+        cover: [],
+        committedLights: new Map()
+      };
+      for (var _i14 = 0, _Object$keys2 = Object.keys(this._lights); _i14 < _Object$keys2.length; _i14++) {
+        var key = _Object$keys2[_i14];
+        var _color4 = this._lights[key];
+        state.committedLights.set(key, _color4);
+        var _parseKey6 = parseKey(key),
+          x = _parseKey6[0],
+          y = _parseKey6[1];
+        var fov = this._getFov(x, y);
+        this._accumulateId(fov, _color4, state.D, 1);
+        this._bumpCover(state.cover, fov, 1);
+      }
+      return state;
+    }
+    /** Pass-2 emitter selection from the direct layer (same threshold rule). */;
+    _proto38._computePass2Emitters = function _computePass2Emitters(D, directIds) {
+      var result = new Map();
+      var threshold = this._options.emissionThreshold;
+      for (var id = 0; id < D.length; id++) {
+        var _color5 = D[id];
+        if (!_color5) {
+          continue;
         }
-        for (var i = 0; i < 3; i++) {
-          result[i] += Math.round(color[i] * formFactor);
-        } /* add light color */
+        if (directIds.has(id)) {
+          continue;
+        } /* direct sources never re-emit */
+        var x = this._coordX[id];
+        var y = this._coordY[id];
+        var reflectivity = this._getReflectivity(x + "," + y, x, y);
+        if (reflectivity == 0) {
+          continue;
+        } /* will not reflect at all */
+        var emission = [Math.round(_color5[0] * reflectivity), Math.round(_color5[1] * reflectivity), Math.round(_color5[2] * reflectivity)];
+        var intensity = emission[0] + emission[1] + emission[2];
+        if (intensity > threshold) {
+          result.set(id, emission);
+        }
       }
-
-      return this;
+      return result;
+    }
+    /** Incremental compute for passes === 1: only direct-light deltas. */;
+    _proto38._computeDirectOnlyIncremental = function _computeDirectOnlyIncremental(lightingCallback) {
+      var state = this._inc;
+      this._applyLightDiff(state);
+      this._emitResult(lightingCallback, state);
+      state.committedLights = new Map(Object.entries(this._lights));
     }
     /**
-     * Compute FOV ("form factor") for a potential light source at [x,y]
+     * Incremental compute for passes === 2.
+     *
+     * The direct layer is updated by the exact difference between the
+     * committed light set and the current one. Only cells touched by those
+     * direct FOVs can change their reflected-emitter status/color, so the
+     * pass-2 emitter set is reconciled on exactly those candidates and the
+     * reflected layer is patched with the exact per-emitter term deltas.
      */;
-    _proto38._updateFOV = function _updateFOV(x, y) {
-      var key1 = x + "," + y;
-      var cache = {};
-      this._fovCache[key1] = cache;
+    _proto38._computeTwoPassIncremental = function _computeTwoPassIncremental(lightingCallback) {
+      var state = this._inc;
+      var touchedKeys = this._applyLightDiff(state);
+      var touchedIds = new Set();
+      for (var _iterator5 = _createForOfIteratorHelperLoose(touchedKeys), _step5; !(_step5 = _iterator5()).done;) {
+        var key = _step5.value;
+        touchedIds.add(this._idOfKey(key));
+      }
+      this._reconcileReflectedEmitters(state, touchedIds);
+      this._emitResult(lightingCallback, state);
+      state.committedLights = new Map(Object.entries(this._lights));
+    }
+    /**
+     * Apply the exact direct-light contribution difference between the
+     * committed configuration and `this._lights`. Returns the set of direct
+     * light API keys that were added, removed or recolored.
+     */;
+    _proto38._applyLightDiff = function _applyLightDiff(state) {
+      var touched = new Set();
+      var current = this._lights;
+      var committed = state.committedLights;
+      /* Removed or recolored sources: undo the old contribution first. */
+      for (var _iterator6 = _createForOfIteratorHelperLoose(committed), _step6; !(_step6 = _iterator6()).done;) {
+        var _step6$value = _step6.value,
+          _key6 = _step6$value[0],
+          oldColor = _step6$value[1];
+        var newColor = current[_key6];
+        if (newColor === undefined) {
+          this._applyDirectLight(_key6, oldColor, -1, state);
+          touched.add(_key6);
+        } else if (!sameColor(oldColor, newColor)) {
+          this._applyDirectLight(_key6, oldColor, -1, state);
+          this._applyDirectLight(_key6, newColor, 1, state);
+          touched.add(_key6);
+        }
+      }
+      /* New sources. */
+      for (var _i15 = 0, _Object$keys3 = Object.keys(current); _i15 < _Object$keys3.length; _i15++) {
+        var key = _Object$keys3[_i15];
+        if (!committed.has(key)) {
+          this._applyDirectLight(key, current[key], 1, state);
+          touched.add(key);
+        }
+      }
+      return touched;
+    }
+    /** Add (+1) or remove (-1) one direct light's exact contribution. */;
+    _proto38._applyDirectLight = function _applyDirectLight(key, color, sign, state) {
+      var _parseKey7 = parseKey(key),
+        x = _parseKey7[0],
+        y = _parseKey7[1];
+      var fov = this._getFov(x, y);
+      this._accumulateId(fov, color, state.D, sign);
+      this._bumpCover(state.cover, fov, sign);
+    }
+    /**
+     * Recompute the pass-2 emitter state for every cell whose direct color
+     * or direct-source exclusion status could have changed, and patch the
+     * reflected layer with exact emitter contribution deltas.
+     */;
+    _proto38._reconcileReflectedEmitters = function _reconcileReflectedEmitters(state, touchedIds) {
+      var candidates = new Set();
+      /* Only targets inside a changed direct light's FOV can change D. */
+      for (var _iterator7 = _createForOfIteratorHelperLoose(touchedIds), _step7; !(_step7 = _iterator7()).done;) {
+        var id = _step7.value;
+        var fov = this._fovCache.get(id);
+        if (fov) {
+          for (var _iterator9 = _createForOfIteratorHelperLoose(fov.ids), _step9; !(_step9 = _iterator9()).done;) {
+            var targetId = _step9.value;
+            candidates.add(targetId);
+          }
+        }
+        candidates.add(id); /* self target (factor 1) / exclusion change */
+      }
+
+      var directIds = new Set();
+      for (var _i16 = 0, _Object$keys4 = Object.keys(this._lights); _i16 < _Object$keys4.length; _i16++) {
+        var key = _Object$keys4[_i16];
+        directIds.add(this._idOfKey(key));
+      }
+      var threshold = this._options.emissionThreshold;
+      for (var _iterator8 = _createForOfIteratorHelperLoose(candidates), _step8; !(_step8 = _iterator8()).done;) {
+        var _id5 = _step8.value;
+        var oldEmission = state.E.get(_id5);
+        var newEmission = null;
+        /* Current direct sources are in `doneCells` and never re-emit. */
+        if (!directIds.has(_id5)) {
+          var directColor = state.D[_id5];
+          if (directColor) {
+            var x = this._coordX[_id5];
+            var y = this._coordY[_id5];
+            var reflectivity = this._getReflectivity(x + "," + y, x, y);
+            if (reflectivity !== 0) {
+              var emission = [Math.round(directColor[0] * reflectivity), Math.round(directColor[1] * reflectivity), Math.round(directColor[2] * reflectivity)];
+              var intensity = emission[0] + emission[1] + emission[2];
+              if (intensity > threshold) {
+                newEmission = emission;
+              }
+            }
+          }
+        }
+        if (sameColor(oldEmission, newEmission)) {
+          continue;
+        }
+        if (oldEmission) {
+          /* emitter disappeared or changed color: undo old terms */
+          var _fov2 = this._getFov(this._coordX[_id5], this._coordY[_id5]);
+          this._accumulateId(_fov2, oldEmission, state.R, -1);
+          this._bumpCover(state.cover, _fov2, -1);
+          state.E.delete(_id5);
+        }
+        if (newEmission) {
+          /* new emitter or new color: add exact terms */
+          var _fov3 = this._getFov(this._coordX[_id5], this._coordY[_id5]);
+          this._accumulateId(_fov3, newEmission, state.R, 1);
+          this._bumpCover(state.cover, _fov3, 1);
+          state.E.set(_id5, newEmission);
+        }
+      }
+    }
+    /** Invoke the user callback with fresh snapshot arrays for every lit cell. */;
+    _proto38._emitResult = function _emitResult(lightingCallback, state) {
+      var D = state.D,
+        R = state.R,
+        cover = state.cover;
+      var xs = this._coordX;
+      var ys = this._coordY;
+      for (var id = 0; id < cover.length; id++) {
+        if (!cover[id]) {
+          continue;
+        }
+        var d = D[id];
+        var r = R[id];
+        lightingCallback(xs[id], ys[id], [(d ? d[0] : 0) + (r ? r[0] : 0), (d ? d[1] : 0) + (r ? r[1] : 0), (d ? d[2] : 0) + (r ? r[2] : 0)]);
+      }
+    }
+    /* ------------------------------------------------------------------ */
+    /* FOV form-factor cache + accumulation                                */
+    /* ------------------------------------------------------------------ */
+    /** Return the cached FOV entry for an emitter cell, computing it on miss. */;
+    _proto38._getFov = function _getFov(x, y) {
+      var id = this._idOf(x, y);
+      var fov = this._fovCache.get(id);
+      if (!fov) {
+        fov = this._buildFov(x, y);
+        this._fovCache.set(id, fov);
+      }
+      return fov;
+    }
+    /**
+     * Compute FOV ("form factor") for a potential light source at [x,y].
+     * The formula and callback filtering are identical to the original
+     * `_updateFOV`; the result is stored as a compact parallel-array entry
+     * indexed by coordinate id.
+     *
+     * The original implementation cached targets in a plain object, so a
+     * coordinate reported more than once by the FOV algorithm (some FOV
+     * implementations, e.g. recursive shadowcasting, can emit duplicates)
+     * collapsed to the last assigned form factor. We reproduce that
+     * last-write-wins deduplication here so accumulation matches exactly.
+     */;
+    _proto38._buildFov = function _buildFov(x, y) {
+      var _this22 = this;
+      var dedup = new Map();
       var range = this._options.range;
-      function cb(x, y, r, vis) {
-        var key2 = x + "," + y;
+      this._fov.compute(x, y, range, function (tx, ty, r, vis) {
         var formFactor = vis * (1 - r / range);
         if (formFactor == 0) {
           return;
         }
-        cache[key2] = formFactor;
+        dedup.set(_this22._idOf(tx, ty), formFactor);
+      });
+      var ids = [];
+      var factors = [];
+      for (var _iterator10 = _createForOfIteratorHelperLoose(dedup), _step10; !(_step10 = _iterator10()).done;) {
+        var _step10$value = _step10.value,
+          id = _step10$value[0],
+          factor = _step10$value[1];
+        ids.push(id);
+        factors.push(factor);
       }
-      this._fov.compute(x, y, range, cb.bind(this));
-      return cache;
+      return {
+        ids: ids,
+        factors: factors
+      };
+    }
+    /**
+     * Add (sign = +1) or subtract (sign = -1) the independently rounded
+     * contribution of one emitter over its FOV into an id-indexed grid.
+     */;
+    _proto38._accumulateId = function _accumulateId(fov, color, grid, sign) {
+      var ids = fov.ids;
+      var factors = fov.factors;
+      for (var i = 0; i < ids.length; i++) {
+        var id = ids[i];
+        var cell = grid[id];
+        if (!cell) {
+          if (sign < 0) {
+            continue;
+          } /* bookkeeping always keeps prior entries */
+          cell = [0, 0, 0];
+          grid[id] = cell;
+        }
+        var formFactor = factors[i];
+        cell[0] += sign * Math.round(color[0] * formFactor);
+        cell[1] += sign * Math.round(color[1] * formFactor);
+        cell[2] += sign * Math.round(color[2] * formFactor);
+      }
+    }
+    /** Accumulate into the original string-keyed grid (generic multi-pass). */;
+    _proto38._accumulateString = function _accumulateString(fov, color, grid) {
+      var ids = fov.ids;
+      var factors = fov.factors;
+      for (var i = 0; i < ids.length; i++) {
+        var id = ids[i];
+        var key = this._coordX[id] + "," + this._coordY[id];
+        var cell = grid.get(key);
+        if (!cell) {
+          cell = [0, 0, 0];
+          grid.set(key, cell);
+        }
+        var formFactor = factors[i];
+        cell[0] += Math.round(color[0] * formFactor);
+        cell[1] += Math.round(color[1] * formFactor);
+        cell[2] += Math.round(color[2] * formFactor);
+      }
+    }
+    /** Maintain the per-target emitter coverage count used for the lit set. */;
+    _proto38._bumpCover = function _bumpCover(cover, fov, sign) {
+      var _a;
+      for (var _iterator11 = _createForOfIteratorHelperLoose(fov.ids), _step11; !(_step11 = _iterator11()).done;) {
+        var id = _step11.value;
+        var count = ((_a = cover[id]) !== null && _a !== void 0 ? _a : 0) + sign;
+        cover[id] = count > 0 ? count : 0;
+      }
+    }
+    /** Reflectivity lookup with the same persistent cache as the original. */;
+    _proto38._getReflectivity = function _getReflectivity(key, x, y) {
+      if (key in this._reflectivityCache) {
+        return this._reflectivityCache[key];
+      }
+      var reflectivity = this._reflectivityCallback(x, y);
+      this._reflectivityCache[key] = reflectivity;
+      return reflectivity;
     };
     return Lighting;
   }();
